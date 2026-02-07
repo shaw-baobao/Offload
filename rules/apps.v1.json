@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {
+      "app_id": "telegram",
+      "display_name": "Telegram",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["ru.keepcoder.Telegram", "ph.telegra.Telegraph"],
+          "app_paths": ["/Applications/Telegram.app"]
+        },
+        "windows": {
+          "exe_names": ["Telegram.exe"],
+          "exe_paths": ["%LOCALAPPDATA%/Programs/Telegram Desktop/Telegram.exe"]
+        }
+      },
+      "processes": {
+        "macos": ["Telegram"],
+        "windows": ["Telegram.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/Telegram Desktop"]
+          },
+          {
+            "kind": "container",
+            "paths": ["~/Library/Containers/ph.telegra.Telegraph/**"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Telegram Desktop/tdata",
+              "%APPDATA%/Telegram Desktop"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting Telegram local data will sign out and remove locally cached media/history on disk."
+      ]
+    },
+    {
+      "app_id": "wechat",
+      "display_name": "WeChat",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.tencent.xinWeChat"],
+          "app_paths": ["/Applications/WeChat.app"]
+        },
+        "windows": {
+          "exe_names": ["WeChat.exe"],
+          "exe_paths": [
+            "%ProgramFiles(x86)%/Tencent/WeChat/WeChat.exe",
+            "%ProgramFiles%/Tencent/WeChat/WeChat.exe"
+          ]
+        }
+      },
+      "processes": {
+        "macos": ["WeChat"],
+        "windows": ["WeChat.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "container",
+            "paths": ["~/Library/Containers/com.tencent.xinWeChat/**"]
+          },
+          {
+            "kind": "support",
+            "paths": [
+              "~/Library/Application Support/com.tencent.xinWeChat",
+              "~/Library/Application Support/WeChat"
+            ]
+          },
+          {
+            "kind": "cache",
+            "paths": ["~/Library/Caches/com.tencent.xinWeChat"]
+          },
+          {
+            "kind": "prefs",
+            "paths": ["~/Library/Preferences/com.tencent.xinWeChat.plist"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "documents",
+            "paths": ["%USERPROFILE%/Documents/WeChat Files"]
+          },
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Tencent/WeChat",
+              "%LOCALAPPDATA%/Tencent/WeChat"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting WeChat local data may remove chat files, media and cached history stored on disk."
+      ]
+    },
+    {
+      "app_id": "chrome",
+      "display_name": "Google Chrome",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.google.Chrome"],
+          "app_paths": ["/Applications/Google Chrome.app"]
+        },
+        "windows": {
+          "exe_names": ["chrome.exe"],
+          "exe_paths": [
+            "%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe",
+            "%ProgramFiles%/Google/Chrome/Application/chrome.exe",
+            "%ProgramFiles(x86)%/Google/Chrome/Application/chrome.exe"
+          ]
+        }
+      },
+      "processes": {
+        "macos": ["Google Chrome"],
+        "windows": ["chrome.exe"]
+      },
+      "browser": {
+        "user_data_dir": {
+          "macos": "~/Library/Application Support/Google/Chrome",
+          "windows": "%LOCALAPPDATA%/Google/Chrome/User Data"
+        },
+        "profiles_dir_globs": ["Default", "Profile *"]
+      },
+      "credentials": {
+        "macos_keychain_services": ["Chrome Safe Storage"],
+        "windows_credman_target_prefixes": []
+      },
+      "risk_notes": [
+        "Deleting Chrome profiles will remove browsing data and sign out of accounts on this device."
+      ]
+    },
+    {
+      "app_id": "edge",
+      "display_name": "Microsoft Edge",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.microsoft.Edge"],
+          "app_paths": ["/Applications/Microsoft Edge.app"]
+        },
+        "windows": {
+          "exe_names": ["msedge.exe"],
+          "exe_paths": [
+            "%ProgramFiles(x86)%/Microsoft/Edge/Application/msedge.exe",
+            "%ProgramFiles%/Microsoft/Edge/Application/msedge.exe"
+          ]
+        }
+      },
+      "processes": {
+        "macos": ["Microsoft Edge"],
+        "windows": ["msedge.exe"]
+      },
+      "browser": {
+        "user_data_dir": {
+          "macos": "~/Library/Application Support/Microsoft Edge",
+          "windows": "%LOCALAPPDATA%/Microsoft/Edge/User Data"
+        },
+        "profiles_dir_globs": ["Default", "Profile *"]
+      },
+      "credentials": {
+        "macos_keychain_services": ["Microsoft Edge Safe Storage"],
+        "windows_credman_target_prefixes": []
+      },
+      "risk_notes": [
+        "Deleting Edge profiles will remove browsing data and sign out of accounts on this device."
+      ]
+    }
+  ]
+}
