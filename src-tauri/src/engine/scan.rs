@@ -96,17 +96,17 @@ fn build_evidence(
                     let globbed = platform::join_path(&platform::expand_path_template(&root), pat);
                     let globbed = platform::normalize_path_display(&globbed);
 
-                    for m in glob(&globbed).map_err(|e| EngineError::Other(e.to_string()))? {
-                        if let Ok(p) = m {
-                            if p.exists() {
-                                ev.paths.push(EvidencePath {
-                                    path: platform::normalize_path_display(&p),
-                                    kind: "profile".to_string(),
-                                    deletable: true,
-                                    size_bytes: None,
-                                    modified_at_epoch_ms: None,
-                                });
-                            }
+                    for p in
+                        (glob(&globbed).map_err(|e| EngineError::Other(e.to_string()))?).flatten()
+                    {
+                        if p.exists() {
+                            ev.paths.push(EvidencePath {
+                                path: platform::normalize_path_display(&p),
+                                kind: "profile".to_string(),
+                                deletable: true,
+                                size_bytes: None,
+                                modified_at_epoch_ms: None,
+                            });
                         }
                     }
                 }
@@ -161,10 +161,8 @@ fn expand_glob(input: &str) -> Result<Vec<PathBuf>, EngineError> {
 
     if pattern.contains('*') || pattern.contains('?') {
         let mut out = Vec::new();
-        for entry in glob(&pattern).map_err(|e| EngineError::Other(e.to_string()))? {
-            if let Ok(p) = entry {
-                out.push(p);
-            }
+        for p in (glob(&pattern).map_err(|e| EngineError::Other(e.to_string()))?).flatten() {
+            out.push(p);
         }
         return Ok(out);
     }

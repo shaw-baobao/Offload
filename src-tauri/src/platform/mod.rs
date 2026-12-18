@@ -116,18 +116,18 @@ fn expand_percent_env_vars(input: &str) -> String {
 pub fn detect_installations(rule: &AppRule) -> Vec<Installation> {
     #[cfg(target_os = "macos")]
     {
-        return detect_installations_macos(rule);
+        detect_installations_macos(rule)
     }
 
     #[cfg(target_os = "windows")]
     {
-        return detect_installations_windows(rule);
+        detect_installations_windows(rule)
     }
 
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
         let _ = rule;
-        return Vec::new();
+        Vec::new()
     }
 }
 

@@ -84,7 +84,8 @@ pub fn build_plan(store: &PlanStore, req: BuildPlanRequest) -> Result<Plan, Engi
                         .clone()
                         .unwrap_or_default()
                     {
-                        let hits = platform::credman_find_by_prefixes(&vec![prefix.clone()]);
+                        let hits =
+                            platform::credman_find_by_prefixes(std::slice::from_ref(&prefix));
                         for h in hits {
                             actions.push(Action::DeleteCredential {
                                 app_id: app.app_id.clone(),
@@ -178,7 +179,7 @@ pub fn build_plan(store: &PlanStore, req: BuildPlanRequest) -> Result<Plan, Engi
     }
 
     // Deterministic ordering.
-    actions.sort_by(|a, b| a.sort_key().cmp(&b.sort_key()));
+    actions.sort_by_key(|a| a.sort_key());
 
     // De-dup exact actions.
     actions.dedup_by(|a, b| serde_json::to_string(a).ok() == serde_json::to_string(b).ok());

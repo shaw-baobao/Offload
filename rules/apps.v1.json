@@ -2,6 +2,69 @@
   "schema_version": 1,
   "apps": [
     {
+      "app_id": "qq",
+      "display_name": "QQ",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.tencent.qq"],
+          "app_paths": ["/Applications/QQ.app"]
+        },
+        "windows": {
+          "exe_names": ["QQ.exe"],
+          "exe_paths": [
+            "%ProgramFiles(x86)%/Tencent/QQ/Bin/QQ.exe",
+            "%ProgramFiles%/Tencent/QQ/Bin/QQ.exe"
+          ]
+        }
+      },
+      "processes": {
+        "macos": ["QQ"],
+        "windows": ["QQ.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "container",
+            "paths": ["~/Library/Containers/com.tencent.qq/**"]
+          },
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/QQ"]
+          },
+          {
+            "kind": "documents",
+            "paths": ["~/Documents/Tencent Files/**"]
+          },
+          {
+            "kind": "cache",
+            "paths": ["~/Library/Caches/com.tencent.qq"]
+          },
+          {
+            "kind": "prefs",
+            "paths": ["~/Library/Preferences/com.tencent.qq.plist"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "documents",
+            "paths": ["%USERPROFILE%/Documents/Tencent Files"]
+          },
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Tencent/QQ",
+              "%LOCALAPPDATA%/Tencent/QQ"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting QQ local data is high risk and may remove chat history and received files stored on disk.",
+        "On macOS, the default received files folder may be under ~/Documents/Tencent Files/ (version dependent)."
+      ]
+    },
+    {
       "app_id": "telegram",
       "display_name": "Telegram",
       "platforms": ["macos", "windows"],
@@ -72,6 +135,24 @@
             "paths": ["~/Library/Containers/com.tencent.xinWeChat/**"]
           },
           {
+            "kind": "group_container",
+            "paths": ["~/Library/Group Containers/5A4RE8SF68.com.tencent.xinWeChat/**"]
+          },
+          {
+            "kind": "webkit",
+            "paths": [
+              "~/Library/WebKit/com.tencent.xinWeChat/**",
+              "~/Library/HTTPStorages/com.tencent.xinWeChat/**"
+            ]
+          },
+          {
+            "kind": "scripts",
+            "paths": [
+              "~/Library/Application Scripts/com.tencent.xinWeChat/**",
+              "~/Library/Application Scripts/5A4RE8SF68.com.tencent.xinWeChat.IPCHelper/**"
+            ]
+          },
+          {
             "kind": "support",
             "paths": [
               "~/Library/Application Support/com.tencent.xinWeChat",
@@ -103,6 +184,248 @@
       },
       "risk_notes": [
         "Deleting WeChat local data may remove chat files, media and cached history stored on disk."
+      ]
+    },
+    {
+      "app_id": "raycast",
+      "display_name": "Raycast",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.raycast.macos"],
+          "app_paths": ["/Applications/Raycast.app"]
+        },
+        "windows": {
+          "exe_names": ["Raycast.exe"],
+          "exe_paths": ["%LOCALAPPDATA%/Programs/Raycast/Raycast.exe"]
+        }
+      },
+      "processes": {
+        "macos": ["Raycast"],
+        "windows": ["Raycast.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/com.raycast.macos"]
+          },
+          {
+            "kind": "cache",
+            "paths": ["~/Library/Caches/com.raycast.macos"]
+          },
+          {
+            "kind": "prefs",
+            "paths": ["~/Library/Preferences/com.raycast.macos.plist"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Raycast",
+              "%LOCALAPPDATA%/Raycast"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting Raycast local data may remove extensions configuration and local history stored on this device."
+      ]
+    },
+    {
+      "app_id": "cursor",
+      "display_name": "Cursor",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.todesktop.230313mzl4w4u92"],
+          "app_paths": ["/Applications/Cursor.app"]
+        },
+        "windows": {
+          "exe_names": ["Cursor.exe"],
+          "exe_paths": ["%LOCALAPPDATA%/Programs/Cursor/Cursor.exe"]
+        }
+      },
+      "processes": {
+        "macos": ["Cursor"],
+        "windows": ["Cursor.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": [
+              "~/Library/Application Support/Cursor",
+              "~/Library/Application Support/com.todesktop.230313mzl4w4u92"
+            ]
+          },
+          {
+            "kind": "cache",
+            "paths": [
+              "~/Library/Caches/Cursor",
+              "~/Library/Caches/com.todesktop.230313mzl4w4u92"
+            ]
+          },
+          {
+            "kind": "prefs",
+            "paths": [
+              "~/Library/Preferences/Cursor.plist",
+              "~/Library/Preferences/com.todesktop.230313mzl4w4u92.plist"
+            ]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Cursor",
+              "%LOCALAPPDATA%/Cursor"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting Cursor local data will remove local settings, caches, and may sign you out on this device."
+      ]
+    },
+    {
+      "app_id": "telegram_desktop",
+      "display_name": "Telegram Desktop",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["ru.keepcoder.Telegram"],
+          "app_paths": ["/Applications/Telegram.app"]
+        },
+        "windows": {
+          "exe_names": ["Telegram.exe"],
+          "exe_paths": ["%LOCALAPPDATA%/Programs/Telegram Desktop/Telegram.exe"]
+        }
+      },
+      "processes": {
+        "macos": ["Telegram"],
+        "windows": ["Telegram.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/Telegram Desktop"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Telegram Desktop",
+              "%APPDATA%/Telegram Desktop/tdata"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting Telegram Desktop local data will sign out and remove locally cached media/history on disk."
+      ]
+    },
+    {
+      "app_id": "warp",
+      "display_name": "Warp",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["dev.warp.Warp-Stable"],
+          "app_paths": ["/Applications/Warp.app"]
+        },
+        "windows": {
+          "exe_names": ["Warp.exe"],
+          "exe_paths": ["%LOCALAPPDATA%/Programs/Warp/Warp.exe"]
+        }
+      },
+      "processes": {
+        "macos": ["Warp"],
+        "windows": ["Warp.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/dev.warp.Warp-Stable"]
+          },
+          {
+            "kind": "cache",
+            "paths": ["~/Library/Caches/dev.warp.Warp-Stable"]
+          },
+          {
+            "kind": "prefs",
+            "paths": ["~/Library/Preferences/dev.warp.Warp-Stable.plist"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Warp",
+              "%LOCALAPPDATA%/Warp"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting Warp local data may sign you out and remove local settings/caches."
+      ]
+    },
+    {
+      "app_id": "vscode",
+      "display_name": "Visual Studio Code",
+      "platforms": ["macos", "windows"],
+      "detect": {
+        "macos": {
+          "bundle_ids": ["com.microsoft.VSCode"],
+          "app_paths": ["/Applications/Visual Studio Code.app"]
+        },
+        "windows": {
+          "exe_names": ["Code.exe"],
+          "exe_paths": [
+            "%LOCALAPPDATA%/Programs/Microsoft VS Code/Code.exe",
+            "%ProgramFiles%/Microsoft VS Code/Code.exe"
+          ]
+        }
+      },
+      "processes": {
+        "macos": ["Visual Studio Code"],
+        "windows": ["Code.exe"]
+      },
+      "data_locations": {
+        "macos": [
+          {
+            "kind": "support",
+            "paths": ["~/Library/Application Support/Code"]
+          },
+          {
+            "kind": "cache",
+            "paths": [
+              "~/Library/Caches/com.microsoft.VSCode",
+              "~/Library/Caches/com.microsoft.VSCode.ShipIt"
+            ]
+          },
+          {
+            "kind": "prefs",
+            "paths": ["~/Library/Preferences/com.microsoft.VSCode.plist"]
+          }
+        ],
+        "windows": [
+          {
+            "kind": "support",
+            "paths": [
+              "%APPDATA%/Code",
+              "%USERPROFILE%/.vscode"
+            ]
+          }
+        ]
+      },
+      "risk_notes": [
+        "Deleting VS Code local data may remove local settings, extensions state, and cached data on this device."
       ]
     },
     {

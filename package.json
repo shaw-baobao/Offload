@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --strictPort --host 127.0.0.1 --port 1420",
     "build": "tsc && vite build",
+    "test": "npm run build && cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:strict": "npm run build && cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check && cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml",
     "preview": "vite preview",
     "tauri": "tauri"
   },
